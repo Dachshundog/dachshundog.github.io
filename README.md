@@ -13,6 +13,11 @@ Shared styles and navigation are in `assets/academic.css` and `assets/academic.j
 
 ## Preview and deploy
 
-Serve these HTML files and `assets/` with a static HTTP server. No build is required. Fonts use Google Fonts, with system fallbacks.
+The HTML files and `assets/` are the source; no build is required. Fonts use Google Fonts, with system fallbacks. Preview with any static HTTP server.
 
-Publish only the files allowed by `.gitignore` to `Dachshundog/dachshundog.github.io`, branch `main`. GitHub Pages serves the repository root; `.nojekyll` keeps it a plain static website. Local CV drafts, statements, backups and previews are excluded.
+This folder is a clone of `Dachshundog/dachshundog.github.io` (branch `main`). GitHub Pages serves the repository root; `.nojekyll` keeps it a plain static website. `.gitignore` is a whitelist, so only the website files are published.
+
+After editing a page:
+
+1. `python tools/build_cv_pdf.py` regenerates `assets/JiaheXi_CV.pdf` from the pages (needs `beautifulsoup4` and `pymupdf`; the script itself stays local).
+2. `git add -A`, `git commit -m "..."`, `git push origin main`.
